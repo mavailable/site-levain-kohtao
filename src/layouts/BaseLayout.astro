@@ -1,0 +1,138 @@
+---
+import '@styles/global.css';
+import { business } from '@data/business';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  canonicalUrl?: string;
+  noindex?: boolean;
+}
+
+const {
+  title = business.seo.defaultTitle,
+  description = business.seo.defaultDescription,
+  ogImage = business.seo.ogImage,
+  canonicalUrl = Astro.url.href,
+  noindex = false,
+} = Astro.props;
+
+const fullOgImage = ogImage.startsWith('http')
+  ? ogImage
+  : `${business.url}${ogImage}`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- SEO -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={fullOgImage} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content={business.name} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={fullOgImage} />
+
+    <!-- Favicon + PWA -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#A95838" />
+
+    <!-- Extra head content -->
+    <slot name="head" />
+  </head>
+  <body class="bg-primary-50 text-neutral-700 antialiased">
+    <!-- Skip-to-content (WCAG 2.1 AA) -->
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-accent-600 focus:text-white focus:px-4 focus:py-2 focus:rounded"
+    >
+      Skip to content
+    </a>
+
+    <!-- Header -->
+    <slot name="header" />
+
+    <!-- Main content -->
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <!-- Footer -->
+    <slot name="footer" />
+
+    <!-- Cloudflare Web Analytics (no cookies) -->
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "YOUR_CF_TOKEN"}'></script>
+
+    <!-- Conversion event tracking -->
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        // Track phone clicks
+        document.querySelectorAll('a[href^="tel:"]').forEach(link => {
+          link.addEventListener('click', () => {
+            if (typeof navigator.sendBeacon === 'function') {
+              navigator.sendBeacon('https://cloudflareinsights.com/cdn-cgi/rum', JSON.stringify({ event: 'phone_click' }));
+            }
+          });
+        });
+
+        // Track email clicks
+        document.querySelectorAll('a[href^="mailto:"]').forEach(link => {
+          link.addEventListener('click', () => {
+            if (typeof navigator.sendBeacon === 'function') {
+              navigator.sendBeacon('https://cloudflareinsights.com/cdn-cgi/rum', JSON.stringify({ event: 'email_click' }));
+            }
+          });
+        });
+
+        // Track WhatsApp clicks
+        document.querySelectorAll('a[href*="wa.me"]').forEach(link => {
+          link.addEventListener('click', () => {
+            if (typeof navigator.sendBeacon === 'function') {
+              navigator.sendBeacon('https://cloudflareinsights.com/cdn-cgi/rum', JSON.stringify({ event: 'whatsapp_click' }));
+            }
+          });
+        });
+
+        // Track form submission
+        const form = document.getElementById('contact-form');
+        if (form) {
+          form.addEventListener('submit', () => {
+            if (typeof navigator.sendBeacon === 'function') {
+              navigator.sendBeacon('https://cloudflareinsights.com/cdn-cgi/rum', JSON.stringify({ event: 'form_submit' }));
+            }
+          });
+        }
+
+        // Track CTA clicks
+        document.querySelectorAll('a[href="#contact"], a[href="#menu"]').forEach(link => {
+          link.addEventListener('click', () => {
+            if (typeof navigator.sendBeacon === 'function') {
+              navigator.sendBeacon('https://cloudflareinsights.com/cdn-cgi/rum', JSON.stringify({ event: 'cta_click', target: link.getAttribute('href') }));
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

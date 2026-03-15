@@ -1,0 +1,66 @@
+---
+const faqs = [
+  {
+    question: 'Where exactly are you located?',
+    answer: 'We\'re at 18/4 Moo 3 in Chalok Baan Kao, on the south side of Koh Tao. Look for our hand-painted sign — you\'ll smell the bread before you see us.',
+  },
+  {
+    question: 'What are your opening hours?',
+    answer: 'We\'re open Monday, Tuesday, Thursday and Friday from 6:30 AM to 2 PM, and Saturday-Sunday until 3 PM. We\'re closed on Wednesdays. Popular items sell out by mid-morning — come early for the best selection.',
+  },
+  {
+    question: 'Can I order bread for my restaurant or a custom cake?',
+    answer: 'Absolutely. We supply sourdough daily to several restaurants on the island. For custom birthday cakes or large orders, message us on WhatsApp at least 48 hours in advance.',
+  },
+  {
+    question: 'Is everything really made by hand?',
+    answer: 'Every single thing. Jean-Marc works with a sourdough starter he\'s kept alive since 2018, brought from France. No industrial mixes, no additives, no shortcuts — just slow fermentation and a stone oven.',
+  },
+  {
+    question: 'Do you deliver on the island?',
+    answer: 'We deliver by bicycle to Sairee Beach and Mae Haad for restaurant orders. For individual orders, come visit us at Chalok — it\'s worth the trip.',
+  },
+];
+---
+
+<section id="faq" class="bg-secondary-50 py-16 sm:py-20">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6">
+    <p class="text-sm font-semibold text-accent-700 uppercase tracking-wide text-center">FAQ</p>
+    <h2 class="mt-2 text-3xl sm:text-4xl font-heading font-bold text-neutral-900 text-center">
+      Good to Know
+    </h2>
+    <p class="mt-3 text-neutral-600 text-center max-w-lg mx-auto">
+      Everything you need to plan your visit.
+    </p>
+
+    <div class="mt-10 space-y-3">
+      {faqs.map((faq, i) => (
+        <details
+          class="group bg-white rounded-lg border border-neutral-200 overflow-hidden"
+          {...(i === 0 ? { open: true } : {})}
+        >
+          <summary class="flex items-center justify-between gap-4 px-6 py-4 cursor-pointer list-none text-neutral-900 font-medium hover:bg-neutral-50 transition-colors min-h-[44px]">
+            <span>{faq.question}</span>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="shrink-0 text-neutral-400 group-open:rotate-180 transition-transform duration-200"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </summary>
+          <div class="px-6 pb-5 text-sm text-neutral-600 leading-relaxed">
+            {faq.answer}
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

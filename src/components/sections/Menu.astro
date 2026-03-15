@@ -1,0 +1,130 @@
+---
+const categories = [
+  {
+    name: 'Sourdough Bread',
+    description: 'Stone-baked with 18-hour natural fermentation. Available in country loaf, whole wheat and rye. The real thing — just flour, water, salt and time.',
+    price: 'from 140 ฿',
+    accent: false,
+  },
+  {
+    name: 'French Pastries',
+    description: 'Butter croissants, pains au chocolat, apple turnovers — classic recipes from a Lyon-trained baker. Flaky, golden, gone by 10 AM.',
+    price: 'from 75 ฿',
+    accent: false,
+  },
+  {
+    name: 'Thai-French Creations',
+    description: 'Pandan-coconut croissant, lemongrass-galangal sourdough, mango sticky rice brioche, matcha-red bean pain au chocolat. You won\'t find these anywhere else.',
+    price: 'from 85 ฿',
+    accent: true,
+  },
+  {
+    name: 'Pastries of the Day',
+    description: 'Tarte tatin, flan pâtissier, kouign-amann, coconut milk crème brûlée — a different surprise every morning.',
+    price: 'from 90 ฿',
+    accent: false,
+  },
+  {
+    name: 'Specialty Coffee & Drinks',
+    description: 'Single-origin beans from Chiang Rai, roasted locally. Latte art, lemongrass cold brew, and fresh tropical smoothies.',
+    price: 'from 90 ฿',
+    accent: false,
+  },
+  {
+    name: 'Breakfast Set',
+    description: 'Sourdough tartine, hot drink and fresh juice — the perfect island morning.',
+    price: '180 ฿',
+    accent: false,
+  },
+];
+---
+
+<section id="menu" class="bg-primary-50 py-16 sm:py-20">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6">
+    <!-- Header -->
+    <div class="text-center max-w-2xl mx-auto">
+      <h2 class="text-3xl sm:text-4xl font-heading font-bold text-neutral-900">
+        Our Menu
+      </h2>
+      <p class="mt-4 text-neutral-600 leading-relaxed">
+        Everything is made by hand, from scratch, every morning. Our sourdough starter has been alive since 2018 — brought all the way from Lyon, France.
+      </p>
+    </div>
+
+    <!-- Photo showcase -->
+    <div class="mt-10 grid grid-cols-2 md:grid-cols-4 gap-3">
+      <div class="col-span-2 rounded-xl overflow-hidden aspect-[16/9] shadow-md hover:shadow-lg transition-shadow duration-300">
+        <img
+          src="/images/bakery-interior.jpg"
+          alt="Inside Le Levain de Koh Tao — freshly baked bread and pastries displayed on wooden counters with the stone oven glowing in the background"
+          class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="rounded-xl overflow-hidden aspect-square shadow-md hover:shadow-lg transition-shadow duration-300">
+        <img
+          src="/images/croissants-bicolores.jpg"
+          alt="Bicolor chocolate croissants with flaky laminated layers, a Le Levain signature"
+          class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="rounded-xl overflow-hidden aspect-square shadow-md hover:shadow-lg transition-shadow duration-300">
+        <img
+          src="/images/latte-art.jpg"
+          alt="Specialty latte with steamed milk art, served at Le Levain café"
+          class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </div>
+
+    <!-- Menu grid -->
+    <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      {categories.map((cat) => (
+        <article
+          class:list={[
+            'rounded-lg p-6 flex flex-col transition-shadow duration-200 hover:shadow-md',
+            cat.accent
+              ? 'bg-accent-50 border border-accent-200'
+              : 'bg-white border border-neutral-200 shadow-sm',
+          ]}
+        >
+          <!-- Category name -->
+          <h3
+            class:list={[
+              'text-lg font-heading font-semibold',
+              cat.accent ? 'text-accent-800' : 'text-neutral-900',
+            ]}
+          >
+            {cat.name}
+          </h3>
+
+          <!-- Description -->
+          <p class="mt-2 text-sm text-neutral-600 leading-relaxed flex-1">
+            {cat.description}
+          </p>
+
+          <!-- Price -->
+          <p
+            class:list={[
+              'mt-4 text-sm font-semibold',
+              cat.accent ? 'text-accent-700' : 'text-primary-700',
+            ]}
+          >
+            {cat.price}
+          </p>
+        </article>
+      ))}
+    </div>
+
+    <!-- Note -->
+    <p class="mt-8 text-center text-sm text-neutral-500 flex items-center justify-center gap-2">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent-500"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Popular items sell out by mid-morning — come early for the best selection.
+    </p>
+  </div>
+</section>

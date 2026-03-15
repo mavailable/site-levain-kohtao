@@ -1,0 +1,89 @@
+---
+import Button from '@components/ui/Button.astro';
+import { business } from '@data/business';
+---
+
+<form
+  action="https://api.web3forms.com/submit"
+  method="POST"
+  class="space-y-5"
+  id="contact-form"
+>
+  <!-- Web3Forms config -->
+  <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY" />
+  <input type="hidden" name="redirect" value="https://levain-kohtao.com/merci" />
+  <input type="hidden" name="from_name" value="Le Levain de Koh Tao" />
+  <input type="hidden" name="subject" value="New message from levain-kohtao.com" />
+
+  <!-- Honeypot anti-spam -->
+  <input type="checkbox" name="botcheck" class="hidden" style="display: none;" tabindex="-1" autocomplete="off" />
+
+  <!-- Name -->
+  <div>
+    <label for="name" class="block text-sm font-medium text-neutral-200 mb-1.5">
+      Name <span class="text-accent-400" aria-hidden="true">*</span>
+      <span class="sr-only">(required)</span>
+    </label>
+    <input
+      type="text"
+      id="name"
+      name="name"
+      required
+      autocomplete="name"
+      placeholder="Your name"
+      class="w-full rounded-lg border border-secondary-600 bg-secondary-700/50 px-4 py-3 text-sm text-white placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-accent-400 focus:border-transparent transition-shadow"
+    />
+  </div>
+
+  <!-- Email -->
+  <div>
+    <label for="email" class="block text-sm font-medium text-neutral-200 mb-1.5">
+      Email <span class="text-accent-400" aria-hidden="true">*</span>
+      <span class="sr-only">(required)</span>
+    </label>
+    <input
+      type="email"
+      id="email"
+      name="email"
+      required
+      autocomplete="email"
+      placeholder="you@example.com"
+      class="w-full rounded-lg border border-secondary-600 bg-secondary-700/50 px-4 py-3 text-sm text-white placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-accent-400 focus:border-transparent transition-shadow"
+    />
+  </div>
+
+  <!-- Message -->
+  <div>
+    <label for="message" class="block text-sm font-medium text-neutral-200 mb-1.5">
+      Message <span class="text-accent-400" aria-hidden="true">*</span>
+      <span class="sr-only">(required)</span>
+    </label>
+    <textarea
+      id="message"
+      name="message"
+      required
+      rows="4"
+      placeholder="Custom cake, bulk order, catering… tell us what you need"
+      class="w-full rounded-lg border border-secondary-600 bg-secondary-700/50 px-4 py-3 text-sm text-white placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-accent-400 focus:border-transparent transition-shadow resize-y"
+    ></textarea>
+  </div>
+
+  <!-- RGPD notice -->
+  <p class="text-xs text-neutral-400 leading-relaxed">
+    By submitting this form, you agree that your data will be processed in accordance with our
+    <a href="/politique-confidentialite" class="text-accent-400 hover:text-accent-300 underline transition-colors">privacy policy</a>.
+    Your information will never be shared with third parties.
+  </p>
+
+  <!-- Submit -->
+  <button
+    type="submit"
+    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-accent-600 text-white font-semibold px-6 py-3 rounded-lg hover:bg-accent-700 focus:outline-none focus:ring-2 focus:ring-accent-400 focus:ring-offset-2 focus:ring-offset-secondary-800 transition-colors min-h-[44px]"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+    Send Message
+  </button>
+
+  <!-- Success/Error feedback area -->
+  <div id="form-status" class="hidden" role="alert" aria-live="polite"></div>
+</form>

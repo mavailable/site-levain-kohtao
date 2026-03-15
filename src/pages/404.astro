@@ -1,0 +1,60 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Header from '@components/layout/Header.astro';
+import Footer from '@components/layout/Footer.astro';
+import { business } from '@data/business';
+---
+
+<BaseLayout title="Page not found — Le Levain de Koh Tao" noindex={true}>
+  <Fragment slot="header">
+    <Header />
+  </Fragment>
+
+  <section class="py-20 sm:py-28 min-h-[60vh] flex flex-col items-center justify-center bg-primary-50">
+    <div class="max-w-lg mx-auto px-4 sm:px-6 text-center">
+      <!-- 404 illustration -->
+      <p class="text-8xl font-heading font-bold text-accent-200 select-none">404</p>
+
+      <h1 class="mt-4 text-3xl sm:text-4xl font-heading font-bold text-neutral-900">Lost at sea?</h1>
+      <p class="mt-4 text-lg text-neutral-600 leading-relaxed">
+        This page doesn't exist — but our bread does, and it's freshly baked.
+        Head back home or come find us at Chalok Baan Kao.
+      </p>
+
+      <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+        <a
+          href="/"
+          class="inline-flex items-center justify-center gap-2 bg-accent-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-accent-700 transition-colors min-h-[44px]"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Back to Homepage
+        </a>
+        <a
+          href={`https://www.google.com/maps/search/?api=1&query=${business.geo.latitude},${business.geo.longitude}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 border-2 border-secondary-300 text-secondary-700 px-6 py-3 rounded-lg font-semibold hover:bg-secondary-700 hover:text-white transition-colors min-h-[44px]"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          Get Directions
+        </a>
+      </div>
+
+      <!-- Quick links -->
+      <nav class="mt-12 pt-6 border-t border-neutral-200" aria-label="Quick links">
+        <p class="text-sm text-neutral-500 mb-3">Or jump to:</p>
+        <div class="flex flex-wrap gap-3 justify-center">
+          <a href="/#menu" class="text-sm text-accent-700 hover:underline font-medium">Our Menu</a>
+          <span class="text-neutral-300">·</span>
+          <a href="/#about" class="text-sm text-accent-700 hover:underline font-medium">Our Story</a>
+          <span class="text-neutral-300">·</span>
+          <a href="/#contact" class="text-sm text-accent-700 hover:underline font-medium">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </section>
+
+  <Fragment slot="footer">
+    <Footer />
+  </Fragment>
+</BaseLayout>

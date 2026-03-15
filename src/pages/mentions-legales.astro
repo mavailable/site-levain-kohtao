@@ -1,0 +1,90 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Header from '@components/layout/Header.astro';
+import Footer from '@components/layout/Footer.astro';
+import { business } from '@data/business';
+---
+
+<BaseLayout
+  title="Legal Notice — Le Levain de Koh Tao"
+  description="Legal information, publisher details and hosting for Le Levain de Koh Tao website."
+>
+  <Fragment slot="header">
+    <Header />
+  </Fragment>
+
+  <section class="bg-white py-16 sm:py-20">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <h1 class="text-3xl sm:text-4xl font-heading font-bold text-neutral-900">Legal Notice</h1>
+
+      <div class="mt-10 space-y-10 text-neutral-700 leading-relaxed text-sm">
+
+        <!-- Publisher -->
+        <div>
+          <h2 class="text-lg font-heading font-semibold text-neutral-900 mb-3">Publisher</h2>
+          <p>
+            <strong>Le Levain Co., Ltd.</strong><br />
+            Thai company registration: 0845-562-001789<br />
+            {business.address.full}<br />
+            Phone: <a href={`tel:${business.phone}`} class="text-accent-700 hover:underline">{business.phoneDisplay}</a><br />
+            Email: <a href={`mailto:${business.email}`} class="text-accent-700 hover:underline">{business.email}</a>
+          </p>
+        </div>
+
+        <!-- Publication Director -->
+        <div>
+          <h2 class="text-lg font-heading font-semibold text-neutral-900 mb-3">Publication Director</h2>
+          <p>{business.founder}, Managing Director of Le Levain Co., Ltd.</p>
+        </div>
+
+        <!-- Hosting -->
+        <div>
+          <h2 class="text-lg font-heading font-semibold text-neutral-900 mb-3">Hosting</h2>
+          <p>
+            <strong>Cloudflare, Inc.</strong><br />
+            101 Townsend St, San Francisco, CA 94107, USA<br />
+            Phone: +1 (650) 319-8930<br />
+            Website: <a href="https://www.cloudflare.com" target="_blank" rel="noopener noreferrer" class="text-accent-700 hover:underline">www.cloudflare.com</a>
+          </p>
+        </div>
+
+        <!-- Intellectual Property -->
+        <div>
+          <h2 class="text-lg font-heading font-semibold text-neutral-900 mb-3">Intellectual Property</h2>
+          <p>
+            All content on this website — including text, images, logos, graphics, and layout — is the exclusive property of Le Levain Co., Ltd. or its licensors and is protected by applicable intellectual property laws. Any reproduction, distribution, or use without prior written consent is strictly prohibited.
+          </p>
+        </div>
+
+        <!-- Credits -->
+        <div>
+          <h2 class="text-lg font-heading font-semibold text-neutral-900 mb-3">Credits</h2>
+          <p>
+            Website design and development: Web Factory<br />
+            Photography: Le Levain de Koh Tao
+          </p>
+        </div>
+
+        <!-- Limitation of Liability -->
+        <div>
+          <h2 class="text-lg font-heading font-semibold text-neutral-900 mb-3">Limitation of Liability</h2>
+          <p>
+            Le Levain Co., Ltd. makes every effort to ensure the accuracy and timeliness of the information on this website. However, no guarantee is given regarding the completeness or accuracy of the content. The publisher reserves the right to modify content at any time without prior notice.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Back link -->
+      <div class="mt-12 pt-6 border-t border-neutral-200">
+        <a href="/" class="text-sm text-accent-700 hover:text-accent-800 font-medium hover:underline transition-colors">
+          &larr; Back to homepage
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <Fragment slot="footer">
+    <Footer />
+  </Fragment>
+</BaseLayout>

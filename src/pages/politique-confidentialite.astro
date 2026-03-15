@@ -1,0 +1,119 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Header from '@components/layout/Header.astro';
+import Footer from '@components/layout/Footer.astro';
+import { business } from '@data/business';
+---
+
+<BaseLayout
+  title="Privacy Policy — Le Levain de Koh Tao"
+  description="How Le Levain de Koh Tao collects, uses, and protects your personal data."
+>
+  <Fragment slot="header">
+    <Header />
+  </Fragment>
+
+  <section class="bg-white py-16 sm:py-20">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <h1 class="text-3xl sm:text-4xl font-heading font-bold text-neutral-900">Privacy Policy</h1>
+      <p class="mt-3 text-sm text-neutral-500">Last updated: March 2026</p>
+
+      <div class="mt-10 space-y-10 text-neutral-700 leading-relaxed text-sm">
+
+        <!-- Introduction -->
+        <div>
+          <h2 class="text-lg font-heading font-semibold text-neutral-900 mb-3">Introduction</h2>
+          <p>
+            Le Levain Co., Ltd. ("we", "us", "our") is committed to protecting your privacy. This policy explains how we collect, use, and safeguard your personal data when you use our website at {business.url}.
+          </p>
+        </div>
+
+        <!-- Data Controller -->
+        <div>
+          <h2 class="text-lg font-heading font-semibold text-neutral-900 mb-3">Data Controller</h2>
+          <p>
+            <strong>Le Levain Co., Ltd.</strong><br />
+            {business.address.full}<br />
+            Email: <a href={`mailto:${business.email}`} class="text-accent-700 hover:underline">{business.email}</a>
+          </p>
+        </div>
+
+        <!-- Data Collected -->
+        <div>
+          <h2 class="text-lg font-heading font-semibold text-neutral-900 mb-3">Data Collected</h2>
+          <p>
+            We only collect personal data that you voluntarily provide through our contact form. This includes your name, email address, and message content. We do not collect any data automatically — our analytics solution (Cloudflare Web Analytics) is privacy-first and uses no cookies or personal identifiers.
+          </p>
+        </div>
+
+        <!-- Purpose -->
+        <div>
+          <h2 class="text-lg font-heading font-semibold text-neutral-900 mb-3">Purpose of Data Processing</h2>
+          <p>
+            Your data is collected solely to respond to your inquiry. We use it to reply to your message and, if applicable, to process your order request (custom cakes, bulk bread orders, catering). We will never use your data for marketing without your explicit consent.
+          </p>
+        </div>
+
+        <!-- Legal Basis -->
+        <div>
+          <h2 class="text-lg font-heading font-semibold text-neutral-900 mb-3">Legal Basis</h2>
+          <p>
+            The legal basis for processing your data is your consent, given when you submit the contact form. You may withdraw your consent at any time by contacting us at <a href={`mailto:${business.email}`} class="text-accent-700 hover:underline">{business.email}</a>.
+          </p>
+        </div>
+
+        <!-- Data Retention -->
+        <div>
+          <h2 class="text-lg font-heading font-semibold text-neutral-900 mb-3">Data Retention</h2>
+          <p>
+            We retain your contact data for a maximum of 3 years from the date of your last communication with us. After this period, your data is permanently deleted.
+          </p>
+        </div>
+
+        <!-- Third Parties -->
+        <div>
+          <h2 class="text-lg font-heading font-semibold text-neutral-900 mb-3">Third-Party Services</h2>
+          <p>
+            Your form submissions are processed through Web3Forms, a privacy-focused form handling service. Web3Forms delivers your message to our email inbox and does not store your data beyond the delivery process. Our website is hosted on Cloudflare Pages. Cloudflare Web Analytics collects anonymous, aggregated usage statistics without using cookies or tracking individual visitors.
+          </p>
+        </div>
+
+        <!-- Cookies -->
+        <div>
+          <h2 class="text-lg font-heading font-semibold text-neutral-900 mb-3">Cookies</h2>
+          <p>
+            This website does not use cookies. Cloudflare Web Analytics operates entirely without cookies and does not track individual users. No cookie banner is required because no cookies are stored on your device.
+          </p>
+        </div>
+
+        <!-- Your Rights -->
+        <div>
+          <h2 class="text-lg font-heading font-semibold text-neutral-900 mb-3">Your Rights</h2>
+          <p>
+            Under applicable data protection regulations, you have the right to access your personal data, request its rectification or deletion, restrict or object to its processing, and request data portability. To exercise any of these rights, please contact us at <a href={`mailto:${business.email}`} class="text-accent-700 hover:underline">{business.email}</a>. We will respond to your request within 30 days.
+          </p>
+        </div>
+
+        <!-- Changes -->
+        <div>
+          <h2 class="text-lg font-heading font-semibold text-neutral-900 mb-3">Changes to This Policy</h2>
+          <p>
+            We may update this privacy policy from time to time. Any changes will be posted on this page with an updated revision date. We encourage you to review this policy periodically.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Back link -->
+      <div class="mt-12 pt-6 border-t border-neutral-200">
+        <a href="/" class="text-sm text-accent-700 hover:text-accent-800 font-medium hover:underline transition-colors">
+          &larr; Back to homepage
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <Fragment slot="footer">
+    <Footer />
+  </Fragment>
+</BaseLayout>

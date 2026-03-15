@@ -1,0 +1,201 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Header from '@components/layout/Header.astro';
+import Footer from '@components/layout/Footer.astro';
+import StickyMobileCTA from '@components/layout/StickyMobileCTA.astro';
+import Hero from '@components/sections/Hero.astro';
+import SocialProof from '@components/sections/SocialProof.astro';
+import Menu from '@components/sections/Menu.astro';
+import About from '@components/sections/About.astro';
+import FAQ from '@components/sections/FAQ.astro';
+import Contact from '@components/sections/Contact.astro';
+import { business } from '@data/business';
+
+/* Schema.org JSON-LD */
+const bakerySchema = {
+  "@context": "https://schema.org",
+  "@type": "Bakery",
+  "name": business.name,
+  "alternateName": "Le Levain Koh Tao",
+  "image": `${business.url}/images/og-image.jpg`,
+  "description": business.description,
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": business.address.street,
+    "addressLocality": business.address.city,
+    "postalCode": business.address.postalCode,
+    "addressRegion": business.address.region,
+    "addressCountry": business.address.country,
+  },
+  "telephone": business.phone,
+  "email": business.email,
+  "url": business.url,
+  "foundingDate": business.foundingDate,
+  "founder": {
+    "@type": "Person",
+    "name": business.founder,
+    "jobTitle": "Baker & Founder",
+    "nationality": "French",
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Thursday", "Friday"],
+      "opens": "06:30",
+      "closes": "14:00",
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Saturday", "Sunday"],
+      "opens": "06:30",
+      "closes": "15:00",
+    },
+  ],
+  "priceRange": "฿฿",
+  "currenciesAccepted": "THB",
+  "paymentAccepted": "Cash, Credit Card",
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": business.geo.latitude,
+    "longitude": business.geo.longitude,
+  },
+  "areaServed": {
+    "@type": "Place",
+    "name": "Koh Tao, Surat Thani, Thailand",
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": business.rating.value,
+    "reviewCount": business.rating.count,
+    "bestRating": "5",
+  },
+  "sameAs": Object.values(business.social),
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Menu",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Product",
+          "name": "Sourdough Country Loaf",
+          "description": "Stone-baked with 18-hour natural fermentation. Just flour, water, salt and time.",
+        },
+        "price": "140",
+        "priceCurrency": "THB",
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Product",
+          "name": "Butter Croissant",
+          "description": "Classic French croissant, flaky and golden, from a Lyon-trained baker.",
+        },
+        "price": "75",
+        "priceCurrency": "THB",
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Product",
+          "name": "Pandan-Coconut Croissant",
+          "description": "Thai-French fusion croissant with pandan and coconut — our signature creation.",
+        },
+        "price": "90",
+        "priceCurrency": "THB",
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Product",
+          "name": "Mango Sticky Rice Brioche",
+          "description": "French brioche meets Thailand's classic dessert — a Le Levain original.",
+        },
+        "price": "85",
+        "priceCurrency": "THB",
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Product",
+          "name": "Breakfast Set",
+          "description": "Sourdough tartine, hot drink and fresh tropical juice.",
+        },
+        "price": "180",
+        "priceCurrency": "THB",
+      },
+    ],
+  },
+  "menu": `${business.url}/#menu`,
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Where exactly is Le Levain de Koh Tao located?",
+      "acceptedAnswer": { "@type": "Answer", "text": "We're at 18/4 Moo 3 in Chalok Baan Kao, on the south side of the island. You'll smell the bread before you see us." },
+    },
+    {
+      "@type": "Question",
+      "name": "What are Le Levain de Koh Tao's opening hours?",
+      "acceptedAnswer": { "@type": "Answer", "text": "We're open Monday, Tuesday, Thursday and Friday from 6:30 AM to 2 PM, and Saturday-Sunday until 3 PM. We're closed on Wednesdays. Popular items sell out by mid-morning — come early for the best selection." },
+    },
+    {
+      "@type": "Question",
+      "name": "Can I order bread for my restaurant or a custom cake?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Absolutely. We supply sourdough daily to several restaurants on the island. For custom birthday cakes or large orders, message us on WhatsApp at least 48 hours in advance." },
+    },
+    {
+      "@type": "Question",
+      "name": "Is everything at Le Levain really made by hand?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Every single thing. Jean-Marc works with a sourdough starter he's kept alive since 2018, brought from France. No industrial mixes, no additives, no shortcuts — just slow fermentation and a stone oven." },
+    },
+    {
+      "@type": "Question",
+      "name": "Does Le Levain deliver on Koh Tao?",
+      "acceptedAnswer": { "@type": "Answer", "text": "We deliver by bicycle to Sairee Beach and Mae Haad for restaurant orders. For individual orders, come visit us at Chalok — it's worth the trip." },
+    },
+  ],
+};
+
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": business.name,
+  "url": business.url,
+  "description": business.seo.defaultDescription,
+};
+---
+
+<BaseLayout>
+  <!-- Schema.org JSON-LD -->
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(bakerySchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
+  </Fragment>
+
+  <!-- Header -->
+  <Fragment slot="header">
+    <Header />
+  </Fragment>
+
+  <!-- Sections -->
+  <Hero />
+  <SocialProof />
+  <Menu />
+  <About />
+  <FAQ />
+  <Contact />
+
+  <!-- Sticky mobile CTA -->
+  <StickyMobileCTA />
+
+  <!-- Footer -->
+  <Fragment slot="footer">
+    <Footer />
+  </Fragment>
+</BaseLayout>

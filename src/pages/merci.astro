@@ -1,0 +1,67 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Header from '@components/layout/Header.astro';
+import Footer from '@components/layout/Footer.astro';
+import { business } from '@data/business';
+---
+
+<BaseLayout
+  title="Thank you — Le Levain de Koh Tao"
+  description="Your message has been sent. We'll get back to you within 24 hours."
+  noindex={true}
+>
+  <Fragment slot="header">
+    <Header />
+  </Fragment>
+
+  <section class="py-20 sm:py-28 min-h-[60vh] flex flex-col items-center justify-center bg-primary-50">
+    <div class="max-w-lg mx-auto px-4 sm:px-6 text-center">
+      <!-- Success icon -->
+      <div class="mx-auto w-16 h-16 bg-accent-100 rounded-full flex items-center justify-center mb-6">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent-600"><path d="M20 6 9 17l-5-5"/></svg>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl font-heading font-bold text-neutral-900">Thank you!</h1>
+      <p class="mt-4 text-lg text-neutral-600 leading-relaxed">
+        Your message has been sent. We'll get back to you within 24 hours — usually much faster.
+      </p>
+
+      <!-- CTAs -->
+      <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+        <a
+          href="/"
+          class="inline-flex items-center justify-center gap-2 bg-accent-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-accent-700 transition-colors min-h-[44px]"
+        >
+          Back to Homepage
+        </a>
+        <a
+          href={business.social.instagram}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 border-2 border-secondary-300 text-secondary-700 px-6 py-3 rounded-lg font-semibold hover:bg-secondary-700 hover:text-white transition-colors min-h-[44px]"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+          Follow @levain_kohtao
+        </a>
+      </div>
+
+      <!-- Google review nudge -->
+      <p class="mt-10 text-sm text-neutral-500">
+        Already visited us?
+        <a
+          href="https://search.google.com/local/writereview?placeid=ChIJLevainKohTao"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-accent-700 hover:underline font-medium"
+        >
+          Leave us a Google review
+        </a>
+        — it means the world to a small bakery.
+      </p>
+    </div>
+  </section>
+
+  <Fragment slot="footer">
+    <Footer />
+  </Fragment>
+</BaseLayout>

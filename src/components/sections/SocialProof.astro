@@ -1,0 +1,70 @@
+---
+const stats = [
+  { value: '4.8/5', label: 'on Google', sublabel: '247 reviews' },
+  { value: '#3', label: 'café on Koh Tao', sublabel: 'TripAdvisor' },
+  { value: 'Since 2022', label: 'baking on the island', sublabel: 'every single day' },
+];
+
+const testimonials = [
+  {
+    quote: 'Best croissants I\'ve had outside of Paris — and I\'ve looked everywhere in Southeast Asia. The pandan-coconut croissant is absolutely addictive.',
+    name: 'Sarah L.',
+    context: 'Australian diver, regular customer',
+  },
+  {
+    quote: 'I come here every morning before my dive. Real sourdough bread, great coffee, and Jean-Marc always has a smile ready. This place is a hidden gem on the island.',
+    name: 'Thomas W.',
+    context: 'German digital nomad',
+  },
+  {
+    quote: 'I found this bakery on my first morning on Koh Tao and came back every single day of my trip. The mango sticky rice brioche is pure genius.',
+    name: 'Yuki M.',
+    context: 'Japanese traveler',
+  },
+];
+---
+
+<section id="social-proof" class="bg-white">
+  <!-- Stats band -->
+  <div class="border-b border-neutral-200 bg-gradient-to-b from-secondary-800/[0.03] to-transparent">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-0 sm:divide-x sm:divide-neutral-200 text-center">
+        {stats.map((stat) => (
+          <div class="px-4">
+            <p class="text-3xl sm:text-4xl font-heading font-bold text-accent-700">{stat.value}</p>
+            <p class="text-sm text-neutral-700 mt-1.5 font-medium">{stat.label}</p>
+            <p class="text-xs text-neutral-500">{stat.sublabel}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- Testimonials -->
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+    <p class="text-sm font-semibold text-accent-700 uppercase tracking-wide text-center">Testimonials</p>
+    <h2 class="mt-2 text-2xl sm:text-3xl font-heading font-bold text-neutral-900 text-center">
+      Loved by Islanders & Travelers Alike
+    </h2>
+
+    <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+      {testimonials.map((t) => (
+        <article class="bg-primary-50 rounded-lg p-6 flex flex-col shadow-sm hover:shadow-md transition-shadow duration-200 border border-primary-100">
+          <!-- Stars -->
+          <div class="flex gap-0.5 text-accent-500 mb-4" aria-label="5 out of 5 stars">
+            {[...Array(5)].map(() => (
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            ))}
+          </div>
+          <blockquote class="text-sm text-neutral-700 leading-relaxed flex-1 italic">
+            "{t.quote}"
+          </blockquote>
+          <footer class="mt-4 pt-4 border-t border-primary-200">
+            <p class="font-semibold text-neutral-900 text-sm">{t.name}</p>
+            <p class="text-xs text-neutral-500">{t.context}</p>
+          </footer>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

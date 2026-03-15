@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+Disallow: /merci
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: GoogleOther
+Allow: /
+
+Sitemap: https://levain-kohtao.com/sitemap-index.xml

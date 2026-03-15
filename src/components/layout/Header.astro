@@ -1,0 +1,144 @@
+---
+import { business } from '@data/business';
+import Button from '@components/ui/Button.astro';
+
+const navLinks = [
+  { label: 'Menu', href: '#menu' },
+  { label: 'Our Story', href: '#about' },
+  { label: 'FAQ', href: '#faq' },
+  { label: 'Find Us', href: '#contact' },
+];
+---
+
+<header
+  class="fixed top-0 left-0 right-0 z-40 bg-white/90 backdrop-blur-sm border-b border-neutral-200/50"
+>
+  <nav class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
+    <!-- Logo -->
+    <a href="/" class="flex items-center gap-2 group" aria-label={`${business.name} — Home`}>
+      <span class="text-xl font-heading font-bold text-neutral-900 group-hover:text-accent-700 transition-colors">
+        Le Levain
+      </span>
+      <span class="hidden sm:inline text-sm text-neutral-500 font-body">Koh Tao</span>
+    </a>
+
+    <!-- Desktop nav -->
+    <ul class="hidden md:flex items-center gap-8">
+      {navLinks.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            class="text-neutral-700 hover:text-accent-700 text-sm font-medium transition-colors"
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <!-- Desktop CTA -->
+    <div class="hidden md:block">
+      <Button href={business.whatsapp} variant="primary" size="sm" target="_blank" rel="noopener noreferrer">
+        WhatsApp Us
+      </Button>
+    </div>
+
+    <!-- Mobile hamburger -->
+    <button
+      id="menu-toggle"
+      class="md:hidden flex flex-col gap-1.5 p-2 -mr-2 min-h-[44px] min-w-[44px] items-center justify-center"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <span class="block w-6 h-0.5 bg-neutral-700 transition-transform duration-200" id="bar-1"></span>
+      <span class="block w-6 h-0.5 bg-neutral-700 transition-opacity duration-200" id="bar-2"></span>
+      <span class="block w-6 h-0.5 bg-neutral-700 transition-transform duration-200" id="bar-3"></span>
+    </button>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div
+    id="mobile-menu"
+    class="md:hidden hidden bg-white border-t border-neutral-200"
+    role="navigation"
+    aria-label="Mobile navigation"
+  >
+    <ul class="flex flex-col py-4 px-6 gap-1">
+      {navLinks.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            class="mobile-nav-link block py-3 text-neutral-700 hover:text-accent-700 font-medium transition-colors"
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+      <li class="pt-2 border-t border-neutral-100 mt-2">
+        <a
+          href={business.whatsapp}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="block py-3 text-accent-700 font-semibold"
+        >
+          Message us on WhatsApp
+        </a>
+      </li>
+      <li>
+        <a href={`tel:${business.phone}`} class="block py-3 text-secondary-700 font-medium">
+          Call {business.phoneDisplay}
+        </a>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<!-- Spacer for fixed header -->
+<div class="h-16" aria-hidden="true"></div>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const bar1 = document.getElementById('bar-1');
+  const bar2 = document.getElementById('bar-2');
+  const bar3 = document.getElementById('bar-3');
+
+  if (toggle && menu) {
+    let isOpen = false;
+
+    function openMenu() {
+      isOpen = true;
+      menu!.classList.remove('hidden');
+      toggle!.setAttribute('aria-expanded', 'true');
+      toggle!.setAttribute('aria-label', 'Close menu');
+      bar1!.style.transform = 'rotate(45deg) translate(4px, 4px)';
+      bar2!.style.opacity = '0';
+      bar3!.style.transform = 'rotate(-45deg) translate(4px, -4px)';
+    }
+
+    function closeMenu() {
+      isOpen = false;
+      menu!.classList.add('hidden');
+      toggle!.setAttribute('aria-expanded', 'false');
+      toggle!.setAttribute('aria-label', 'Open menu');
+      bar1!.style.transform = '';
+      bar2!.style.opacity = '';
+      bar3!.style.transform = '';
+    }
+
+    toggle.addEventListener('click', () => {
+      isOpen ? closeMenu() : openMenu();
+    });
+
+    // Close on nav link click
+    menu.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', closeMenu);
+    });
+
+    // Close on Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isOpen) closeMenu();
+    });
+  }
+</script>

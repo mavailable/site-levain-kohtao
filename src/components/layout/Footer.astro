@@ -1,0 +1,90 @@
+---
+import { business } from '@data/business';
+
+const currentYear = new Date().getFullYear();
+
+const socialLinks = [
+  {
+    name: 'Instagram',
+    url: business.social.instagram,
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>`,
+  },
+  {
+    name: 'Facebook',
+    url: business.social.facebook,
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>`,
+  },
+  {
+    name: 'TripAdvisor',
+    url: business.social.tripadvisor,
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>`,
+  },
+];
+---
+
+<footer class="bg-secondary-700 text-neutral-100">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+      <!-- Brand + Description -->
+      <div>
+        <p class="text-xl font-heading font-bold text-white">Le Levain</p>
+        <p class="text-sm text-primary-50/80 mt-1 font-body">Koh Tao</p>
+        <p class="mt-4 text-sm text-neutral-300 leading-relaxed">
+          French sourdough bakery & café.
+          Handcrafted bread and Thai-French fusion pastries, baked fresh every morning.
+        </p>
+      </div>
+
+      <!-- Contact info -->
+      <div>
+        <p class="font-semibold text-white mb-4">Contact</p>
+        <ul class="space-y-2 text-sm text-neutral-300">
+          <li>{business.address.full}</li>
+          <li>
+            <a href={`tel:${business.phone}`} class="hover:text-white transition-colors">
+              {business.phoneDisplay}
+            </a>
+          </li>
+          <li>
+            <a href={`mailto:${business.email}`} class="hover:text-white transition-colors">
+              {business.email}
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Hours + Social -->
+      <div>
+        <p class="font-semibold text-white mb-4">Opening Hours</p>
+        <p class="text-sm text-neutral-300 leading-relaxed">
+          Mon, Tue, Thu, Fri: 6:30 – 14:00<br />
+          Sat, Sun: 6:30 – 15:00<br />
+          <span class="text-neutral-400">Wednesday: Closed</span>
+        </p>
+        <div class="flex gap-4 mt-6">
+          {socialLinks.map((link) => (
+            <a
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Follow us on ${link.name}`}
+              class="text-neutral-400 hover:text-white transition-colors"
+            >
+              <Fragment set:html={link.icon} />
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="mt-10 pt-6 border-t border-secondary-600 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-400">
+      <p>&copy; {currentYear} {business.name}</p>
+      <div class="flex gap-4">
+        <a href="/mentions-legales" class="hover:text-white transition-colors">Legal Notice</a>
+        <a href="/politique-confidentialite" class="hover:text-white transition-colors">Privacy Policy</a>
+      </div>
+      <p>Site by <span class="text-neutral-300">Web Factory</span></p>
+    </div>
+  </div>
+</footer>

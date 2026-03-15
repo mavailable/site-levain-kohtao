@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme {
+  /* Primary — Sable Doré */
+  --color-primary-50: #FBF7F1;
+  --color-primary-100: #F5EDE1;
+  --color-primary-200: #EDE0CE;
+  --color-primary-300: #DECCA8;
+  --color-primary-400: #C9B28A;
+  --color-primary-500: #B49970;
+  --color-primary-600: #9A7D54;
+  --color-primary-700: #7D6340;
+  --color-primary-800: #5E4A30;
+  --color-primary-900: #423523;
+  --color-primary-950: #2E251A;
+
+  /* Secondary — Bleu Océan */
+  --color-secondary-50: #F0F6F9;
+  --color-secondary-100: #D9EAF1;
+  --color-secondary-200: #B4D5E3;
+  --color-secondary-300: #83BACF;
+  --color-secondary-400: #4D98B5;
+  --color-secondary-500: #1B6B8A;
+  --color-secondary-600: #155A74;
+  --color-secondary-700: #114A60;
+  --color-secondary-800: #0C3545;
+  --color-secondary-900: #082732;
+  --color-secondary-950: #051B23;
+
+  /* Accent — Terracotta */
+  --color-accent-50: #FDF5F1;
+  --color-accent-100: #FAE8E0;
+  --color-accent-200: #F3CFC0;
+  --color-accent-300: #E5A88E;
+  --color-accent-400: #D48565;
+  --color-accent-500: #C2704E;
+  --color-accent-600: #A95838;
+  --color-accent-700: #8B4429;
+  --color-accent-800: #6B341F;
+  --color-accent-900: #4E2516;
+  --color-accent-950: #361A0F;
+
+  /* Neutral — Gris Chaud */
+  --color-neutral-50: #FAFAF8;
+  --color-neutral-100: #F3F2F0;
+  --color-neutral-200: #E5E4E1;
+  --color-neutral-300: #CFCDC9;
+  --color-neutral-400: #A9A5A0;
+  --color-neutral-500: #7A7570;
+  --color-neutral-600: #5C5752;
+  --color-neutral-700: #3E3A36;
+  --color-neutral-800: #28251F;
+  --color-neutral-900: #1A1816;
+  --color-neutral-950: #0F0E0C;
+
+  /* Typographie */
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+
+  /* Rayons de bordure */
+  --radius-sm: 0.25rem;
+  --radius-DEFAULT: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-full: 9999px;
+}
+
+/* @font-face — Playfair Display */
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('/fonts/PlayfairDisplay-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('/fonts/PlayfairDisplay-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* @font-face — DM Sans */
+@font-face {
+  font-family: 'DM Sans';
+  src: url('/fonts/DMSans-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  src: url('/fonts/DMSans-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  src: url('/fonts/DMSans-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Styles de base */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-neutral-700);
+}
+
+/* Headings — font-family uniquement, PAS de color ici
+   Chaque composant gère la couleur via classes Tailwind */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}

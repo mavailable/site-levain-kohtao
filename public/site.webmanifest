@@ -1,0 +1,11 @@
+{
+  "name": "Le Levain de Koh Tao",
+  "short_name": "Le Levain",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "theme_color": "#A95838",
+  "background_color": "#FBF7F1",
+  "display": "standalone"
+}
